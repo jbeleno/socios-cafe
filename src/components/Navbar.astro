@@ -1,0 +1,98 @@
+---
+const currentPath = Astro.url.pathname;
+const links = [
+  { href: '/', label: 'Inicio' },
+  { href: '/tienda', label: 'Tienda' },
+  { href: '/club', label: 'El Club' },
+  { href: '/nosotros', label: 'Nosotros' },
+];
+---
+
+<nav class="fixed top-0 left-0 right-0 z-50 bg-cream/90 backdrop-blur-md border-b border-sage-light/30">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16 md:h-20">
+      <!-- Logo -->
+      <a href="/" class="flex items-center gap-2 group">
+        <div class="w-10 h-10 bg-sage rounded-full flex items-center justify-center group-hover:bg-sage-dark transition-colors">
+          <svg viewBox="0 0 24 24" class="w-5 h-5 text-cream" fill="currentColor">
+            <path d="M2,21V19H20V21H2M20,8V5H18V8H20M20,3A2,2 0 0,1 22,5V8A2,2 0 0,1 20,10H18V13A4,4 0 0,1 14,17H8A4,4 0 0,1 4,13V3H20M16,5H6V13A2,2 0 0,0 8,15H14A2,2 0 0,0 16,13V5Z" />
+          </svg>
+        </div>
+        <span class="font-display font-bold text-xl text-brown-dark tracking-tight">Socios<span class="text-sage-dark">Café</span></span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <div class="hidden md:flex items-center gap-8">
+        {links.map((link) => (
+          <a
+            href={link.href}
+            class:list={[
+              'font-display font-semibold text-sm uppercase tracking-wider transition-colors hover:text-sage-dark',
+              currentPath === link.href ? 'text-sage-dark' : 'text-brown',
+            ]}
+          >
+            {link.label}
+          </a>
+        ))}
+      </div>
+
+      <!-- Cart + Mobile Menu -->
+      <div class="flex items-center gap-3">
+        <button
+          id="cart-toggle"
+          class="relative p-3 rounded-xl hover:bg-sage-light/30 transition-colors"
+          aria-label="Abrir carrito"
+        >
+          <svg viewBox="0 0 24 24" class="w-6 h-6 text-brown" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <path d="M16 10a4 4 0 01-8 0" />
+          </svg>
+          <span id="cart-badge" class="hidden absolute -top-1 -right-1 w-5 h-5 bg-sage text-cream text-xs font-bold rounded-full flex items-center justify-center">0</span>
+        </button>
+
+        <!-- Mobile hamburger -->
+        <button
+          id="mobile-menu-toggle"
+          class="md:hidden p-3 rounded-xl hover:bg-sage-light/30 transition-colors"
+          aria-label="Abrir menú"
+        >
+          <svg viewBox="0 0 24 24" class="w-6 h-6 text-brown" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Nav -->
+  <div id="mobile-menu" class="hidden md:hidden border-t border-sage-light/30 bg-cream/95 backdrop-blur-md">
+    <div class="px-4 py-4 space-y-2">
+      {links.map((link) => (
+        <a
+          href={link.href}
+          class:list={[
+            'block py-3 px-4 rounded-xl font-display font-semibold text-sm uppercase tracking-wider transition-colors',
+            currentPath === link.href ? 'bg-sage-light/30 text-sage-dark' : 'text-brown hover:bg-sage-light/20',
+          ]}
+        >
+          {link.label}
+        </a>
+      ))}
+    </div>
+  </div>
+</nav>
+
+<script>
+  // Mobile menu toggle
+  document.getElementById('mobile-menu-toggle')?.addEventListener('click', () => {
+    document.getElementById('mobile-menu')?.classList.toggle('hidden');
+  });
+
+  // Cart toggle
+  document.getElementById('cart-toggle')?.addEventListener('click', () => {
+    window.dispatchEvent(new CustomEvent('toggle-cart'));
+  });
+</script>

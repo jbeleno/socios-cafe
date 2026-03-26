@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@theme {
+  /* Socios Café - Paleta Pastel */
+  --color-cream: #FDF6EC;
+  --color-cream-dark: #F5ECDB;
+  --color-sage: #A8BBA0;
+  --color-sage-dark: #8BA583;
+  --color-sage-light: #C5D4BF;
+  --color-brown: #8B7355;
+  --color-brown-light: #A89279;
+  --color-brown-dark: #6B5640;
+  --color-brown-soft: #C4A882;
+  --color-charcoal: #3A3A3A;
+  --color-charcoal-light: #5A5A5A;
+
+  /* Fonts */
+  --font-display: 'Clash Display', 'Montserrat', sans-serif;
+  --font-body: 'Montserrat', sans-serif;
+
+  /* Shadows */
+  --shadow-soft: 0 4px 20px rgba(139, 115, 85, 0.12);
+  --shadow-card: 0 8px 32px rgba(139, 115, 85, 0.1);
+  --shadow-button: 0 4px 16px rgba(168, 187, 160, 0.3);
+}
+
+@font-face {
+  font-family: 'Clash Display';
+  src: url('https://fonts.cdnfonts.com/css/clash-display') format('woff2');
+  font-display: swap;
+}
+
+/* Paper/grain texture overlay */
+.texture-paper {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+}
+
+/* Smooth scrolling - respects reduced motion preference */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Selection color */
+::selection {
+  background-color: var(--color-sage-light);
+  color: var(--color-brown-dark);
+}
+
+/* Scrollbar styling - only on devices with hover */
+@media (hover: hover) {
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-cream);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-sage);
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-sage-dark);
+  }
+}

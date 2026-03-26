@@ -1,0 +1,86 @@
+---
+import Layout from '../layouts/Layout.astro'
+import SubscriptionConfigurator from '../components/SubscriptionConfigurator'
+---
+
+<Layout title="El Club de Socios" description="Suscríbete y recibe tu café favorito cada mes con precio congelado y envío prioritario en Neiva.">
+  <section class="pt-28 pb-20">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Header -->
+      <div class="text-center mb-16">
+        <span class="inline-block bg-sage-light/30 text-sage-dark font-display font-bold text-sm uppercase tracking-wider px-4 py-2 rounded-full mb-4">
+          Suscripción
+        </span>
+        <h1 class="font-display font-black text-3xl sm:text-4xl md:text-5xl text-brown-dark mb-4">
+          El Club de Socios
+        </h1>
+        <p class="text-brown/60 text-lg max-w-xl mx-auto">
+          Tu café favorito, siempre fresco, siempre a tiempo. Configura tu suscripción como quieras.
+        </p>
+      </div>
+
+      <!-- Configurator -->
+      <SubscriptionConfigurator client:load />
+
+      <!-- How it works -->
+      <div class="mt-20">
+        <h2 class="font-display font-bold text-2xl text-brown-dark text-center mb-10">
+          ¿Cómo funciona?
+        </h2>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="text-center">
+            <div class="w-14 h-14 bg-sage-light/30 rounded-2xl flex items-center justify-center mx-auto mb-4">
+              <span class="font-display font-black text-sage-dark text-xl">1</span>
+            </div>
+            <h3 class="font-display font-bold text-brown-dark mb-1">Elige tu plan</h3>
+            <p class="text-sm text-brown/60">Recurrente o Adicto, tú decides qué tan socio quieres ser.</p>
+          </div>
+          <div class="text-center">
+            <div class="w-14 h-14 bg-sage-light/30 rounded-2xl flex items-center justify-center mx-auto mb-4">
+              <span class="font-display font-black text-sage-dark text-xl">2</span>
+            </div>
+            <h3 class="font-display font-bold text-brown-dark mb-1">Configura</h3>
+            <p class="text-sm text-brown/60">Cantidad y frecuencia. Lo ajustamos a tu ritmo de consumo.</p>
+          </div>
+          <div class="text-center">
+            <div class="w-14 h-14 bg-sage-light/30 rounded-2xl flex items-center justify-center mx-auto mb-4">
+              <span class="font-display font-black text-sage-dark text-xl">3</span>
+            </div>
+            <h3 class="font-display font-bold text-brown-dark mb-1">Recibe</h3>
+            <p class="text-sm text-brown/60">Tu café llega fresco a tu puerta en Neiva. Sin preocuparte de nada.</p>
+          </div>
+          <div class="text-center">
+            <div class="w-14 h-14 bg-sage-light/30 rounded-2xl flex items-center justify-center mx-auto mb-4">
+              <span class="font-display font-black text-sage-dark text-xl">4</span>
+            </div>
+            <h3 class="font-display font-bold text-brown-dark mb-1">Disfruta</h3>
+            <p class="text-sm text-brown/60">Precio congelado, envío prioritario y sorpresas en el camino.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ -->
+      <div class="mt-20 bg-white/60 backdrop-blur-sm rounded-3xl border border-sage-light/20 p-8 md:p-12 shadow-soft">
+        <h2 class="font-display font-bold text-2xl text-brown-dark mb-8">Preguntas frecuentes</h2>
+        <div class="space-y-6">
+          <div>
+            <h3 class="font-display font-bold text-brown-dark mb-1">¿Puedo pausar mi suscripción?</h3>
+            <p class="text-brown/60">Sí, claro. Puedes pausar cuando quieras y reactivar sin perder tu precio congelado.</p>
+          </div>
+          <div class="border-t border-sage-light/20 pt-6">
+            <h3 class="font-display font-bold text-brown-dark mb-1">¿El envío solo es en Neiva?</h3>
+            <p class="text-brown/60">Por ahora sí. Estamos enfocados en dar el mejor servicio local posible. Si eres de otra ciudad, escríbenos y miramos qué podemos hacer.</p>
+          </div>
+          <div class="border-t border-sage-light/20 pt-6">
+            <h3 class="font-display font-bold text-brown-dark mb-1">¿Cuándo llega el regalo sorpresa?</h3>
+            <p class="text-brown/60">Si eres Socio Adicto, recibes un regalo sorpresa al cumplir 3 meses. No te decimos qué es porque pierde la gracia.</p>
+          </div>
+          <div class="border-t border-sage-light/20 pt-6">
+            <h3 class="font-display font-bold text-brown-dark mb-1">¿Puedo cambiar mi tipo de café?</h3>
+            <p class="text-brown/60">Cada envío puedes elegir un café diferente. Escríbenos antes de la fecha de despacho y lo cambiamos sin problema.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
