@@ -1,0 +1,46 @@
+---
+import CoffeeCard from '../../components/coffee/CoffeeCard.astro';
+import Preferences from '../../components/coffee/Preferences';
+import Layout from '../../layouts/Layout.astro';
+import { getCoffees } from '../../lib/catalog';
+
+const coffees = await getCoffees();
+---
+
+<Layout
+  title="Tienda"
+  description="Seis cafés de Huila tostados con cuidado y empacados a mano, en bolsas de 250 y 500 gramos, en grano o molidos."
+>
+  <div class="shell py-12 md:py-16">
+    <div class="mb-12 grid items-end gap-8 md:mb-16 lg:grid-cols-[1fr_36rem]">
+      <div>
+        <h1 class="mb-4 text-5xl md:text-7xl">Nuestros cafés</h1>
+        <p class="max-w-lg text-lg">
+          Cada bolsa es tostada con cuidado y empacada a mano. Elige tu favorito.
+        </p>
+      </div>
+      <Preferences client:load />
+    </div>
+
+    <ul class="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+      {coffees.map((coffee) => (
+        <CoffeeCard {coffee} />
+      ))}
+    </ul>
+  </div>
+
+  <section class="on-dark bg-leaf text-cream">
+    <div class="shell flex flex-wrap items-center justify-between gap-6 py-12">
+      <div>
+        <h2 class="mb-3 text-3xl md:text-4xl">¿Quieres precio congelado?</h2>
+        <p class="max-w-xl">
+          Hazte Socio y congela tu precio mientras dure tu suscripción. Además recibes envío
+          prioritario y regalos sorpresa.
+        </p>
+      </div>
+      <a href="/club" class="button">
+        Ver El Club
+      </a>
+    </div>
+  </section>
+</Layout>

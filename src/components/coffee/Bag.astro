@@ -1,0 +1,74 @@
+---
+import type { CoffeeEntry } from '../../lib/catalog';
+import Motif from './Motif.astro';
+
+interface Props {
+  coffee: CoffeeEntry;
+  class?: string;
+}
+
+const { coffee, class: className } = Astro.props;
+const { lines, motif, paper, ink, accent } = coffee.data.bag;
+
+// El renglón más largo ocupa el ancho de la bolsa
+const longest = Math.max(...lines.map((line) => line.length));
+const size = Math.min(62, 330 / longest);
+const top = 262 - (lines.length - 1) * size * 0.92;
+---
+
+<svg
+  class:list={['bag', className]}
+  viewBox="0 0 240 330"
+  style={{
+    '--paper': paper,
+    '--accent': accent,
+    color: ink,
+    viewTransitionName: `bolsa-${coffee.id}`,
+  }}
+  aria-hidden="true"
+>
+  <path d="M26 40h188c3 90 6 190 4 278q-98 14-196 0c-2-88 1-188 4-278z" fill="var(--paper)"></path>
+  <path d="M26 40h20c-6 90-8 190-2 281l-22-3c-2-88 1-188 4-278z" fill="#000" opacity=".1"></path>
+  <path d="M214 40h-20c6 90 8 190 2 281l22-3c2-88-1-188-4-278z" fill="#fff" opacity=".12"></path>
+  <path d="M22 14q98-6 196 0l-2 34q-96 6-192 0z" fill="var(--paper)"></path>
+  <path d="M22 14q98-6 196 0l-2 34q-96 6-192 0z" fill="#000" opacity=".16"></path>
+  <path d="M23 26q97-6 194 0" fill="none" stroke="var(--accent)" stroke-width="5"></path>
+  <g opacity=".45">
+    <circle cx="188" cy="72" r="8" fill="none" stroke="currentColor" stroke-width="2"></circle>
+    <circle cx="188" cy="72" r="2" fill="currentColor"></circle>
+  </g>
+  <g transform="translate(62 72) scale(1.12)">
+    <Motif name={motif} />
+  </g>
+  <g transform="rotate(-5 120 240)" fill="currentColor" class="bag-name" font-size={size}>
+    {lines.map((line, i) => (
+      <text x="120" y={top + i * size * 0.92} text-anchor="middle">
+        {line}
+      </text>
+    ))}
+  </g>
+  <text x="120" y="304" text-anchor="middle" fill="currentColor" class="bag-origin">
+    Café de Neiva, Huila
+  </text>
+</svg>
+
+<style>
+  .bag {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .bag-name {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+  }
+
+  .bag-origin {
+    font-family: var(--font-body);
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+</style>

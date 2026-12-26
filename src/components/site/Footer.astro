@@ -1,0 +1,53 @@
+---
+import { contact } from '../../config/business';
+import { instagramUrl, whatsappUrl } from '../../lib/contact';
+
+const links = [
+  { href: '/tienda', label: 'Tienda' },
+  { href: '/club', label: 'El Club de Socios' },
+  { href: '/nosotros', label: 'Nosotros' },
+];
+const channels = [
+  contact.whatsapp && { href: whatsappUrl(contact.whatsapp), label: 'WhatsApp' },
+  contact.instagram && {
+    href: instagramUrl(contact.instagram),
+    label: `Instagram, @${contact.instagram}`,
+  },
+  contact.email && { href: `mailto:${contact.email}`, label: contact.email },
+].filter((channel) => !!channel);
+---
+
+<footer class="on-dark bg-ink text-cream">
+  <div class="shell grid gap-10 py-14 md:grid-cols-[2fr_1fr_1fr]">
+    <div>
+      <p class="font-display text-4xl leading-none font-black italic">Socios Café</p>
+      <p class="mt-4 max-w-md">
+        Café artesanal hecho con las manos y el corazón de una sola persona en Neiva, Huila. Sin
+        pretensiones, solo buen café.
+      </p>
+    </div>
+    <nav aria-label="Pie de página">
+      <ul>
+        {links.map(({ href, label }) => (
+          <li>
+            <a {href} class="inline-block py-2 hover:underline">
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <div>
+      <p class="py-2">Neiva, Huila, Colombia</p>
+      <ul>
+        {channels.map(({ href, label }) => (
+          <li>
+            <a {href} rel="noopener" class="inline-block py-2 hover:underline">
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</footer>

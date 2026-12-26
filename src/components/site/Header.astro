@@ -1,0 +1,79 @@
+---
+import CartButton from '../cart/CartButton';
+import Logo from './Logo.astro';
+
+interface Props {
+  drawer: boolean;
+}
+
+const { drawer } = Astro.props;
+const here = Astro.url.pathname.replace(/\/$/, '') || '/';
+const links = [
+  { href: '/tienda', label: 'Tienda' },
+  { href: '/club', label: 'El Club' },
+  { href: '/nosotros', label: 'Nosotros' },
+];
+const isHere = (href: string) => here === href || here.startsWith(`${href}/`);
+---
+
+<header class="sticky top-0 z-10 border-b border-line bg-cream">
+  <div class="shell flex h-16 items-center justify-between gap-6">
+    <a href="/" aria-label="Socios Café, inicio">
+      <Logo />
+    </a>
+    <nav aria-label="Principal" class="nav">
+      {links.map(({ href, label }) => (
+        <a {href} aria-current={isHere(href) ? 'page' : undefined}>
+          {label}
+        </a>
+      ))}
+    </nav>
+    <CartButton opensDrawer={drawer} client:load />
+  </div>
+</header>
+
+<style>
+  .nav {
+    display: flex;
+    gap: 2rem;
+    font-weight: 600;
+
+    & a {
+      display: grid;
+      align-items: center;
+      height: 100%;
+      min-height: 2.75rem;
+      border-block: 3px solid transparent;
+
+      &:hover {
+        border-bottom-color: var(--color-sage);
+      }
+
+      &[aria-current] {
+        border-bottom-color: var(--color-ink);
+      }
+    }
+  }
+
+  @media (height < 30rem) {
+    header {
+      position: static;
+    }
+  }
+
+  /* En el móvil, los tres enlaces caben en su propia fila: no hace falta esconderlos en un menú */
+  @media (width < 48rem) {
+    header > div {
+      flex-wrap: wrap;
+      height: auto;
+      padding-block: 0.5rem 0;
+      row-gap: 0;
+    }
+
+    .nav {
+      order: 3;
+      width: 100%;
+      justify-content: space-between;
+    }
+  }
+</style>

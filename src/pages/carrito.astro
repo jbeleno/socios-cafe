@@ -1,32 +1,19 @@
 ---
-import Layout from '../layouts/Layout.astro'
+import OrderPage from '../components/order/OrderPage';
+import { contact, delivery } from '../config/business';
+import { orderChannel } from '../domain/channel';
+import Layout from '../layouts/Layout.astro';
+import { getCatalog } from '../lib/catalog';
+
+const catalog = await getCatalog();
 ---
 
-<Layout title="Carrito" description="Revisa tu pedido y completa tu compra.">
-  <section class="pt-28 pb-20">
-    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center mb-12">
-        <h1 class="font-display font-black text-3xl sm:text-4xl text-brown-dark mb-4">Tu Pedido</h1>
-        <p class="text-brown/60">Revisa tu selección antes de pagar. El carrito se abre desde el ícono de bolsa arriba.</p>
-      </div>
-
-      <div class="bg-white/60 backdrop-blur-sm rounded-3xl border border-sage-light/20 p-8 md:p-12 shadow-soft text-center">
-        <div class="text-6xl mb-4">🛒</div>
-        <h2 class="font-display font-bold text-xl text-brown-dark mb-2">Usa el carrito rápido</h2>
-        <p class="text-brown/60 max-w-md mx-auto mb-6">
-          Agrega productos desde la <a href="/tienda" class="text-sage-dark font-semibold hover:underline">tienda</a>
-          y usa el ícono de bolsa en la barra de navegación para ver y completar tu pedido.
-        </p>
-        <a
-          href="/tienda"
-          class="inline-flex items-center gap-2 bg-sage hover:bg-sage-dark text-cream font-display font-bold py-4 px-8 rounded-2xl shadow-button hover:shadow-lg transition-all active:scale-[0.98]"
-        >
-          Ir a la tienda
-          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-            <path d="M17 8l4 4m0 0l-4 4m4-4H3" />
-          </svg>
-        </a>
-      </div>
-    </div>
-  </section>
+<Layout title="Tu pedido" description="Revisa tu pedido y envíalo." drawer={false}>
+  <div class="shell py-12 md:py-16">
+    <h1 class="mb-6 text-5xl md:mb-10 md:text-7xl">Tu pedido</h1>
+    <OrderPage {catalog} rates={delivery} channel={orderChannel(contact)} client:load />
+    <noscript>
+      <p>Para hacer el pedido desde aquí hace falta activar JavaScript en el navegador.</p>
+    </noscript>
+  </div>
 </Layout>

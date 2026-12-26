@@ -1,0 +1,72 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0.625rem 1.375rem;
+  border: 2px solid var(--color-leaf);
+  border-radius: var(--radius-control);
+  background: var(--color-leaf);
+  color: var(--color-cream);
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    background-color 140ms,
+    border-color 140ms,
+    transform 90ms;
+
+  &:hover {
+    border-color: var(--color-leaf-dark);
+    background: var(--color-leaf-dark);
+  }
+
+  &:active {
+    transform: translateY(1px);
+  }
+
+  &:disabled {
+    border-color: var(--color-line);
+    background: var(--color-line);
+    color: var(--color-ink-soft);
+    cursor: not-allowed;
+  }
+}
+
+.button-plain {
+  border-color: currentcolor;
+  background: transparent;
+  color: var(--color-ink);
+
+  &:hover {
+    border-color: var(--color-ink);
+    background: var(--color-ink);
+    color: var(--color-cream);
+  }
+}
+
+.on-dark .button {
+  border-color: var(--color-cream);
+  background: var(--color-cream);
+  color: var(--color-ink);
+
+  &:hover {
+    border-color: var(--color-sage);
+    background: var(--color-sage);
+  }
+}
+
+.icon-button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--radius-control);
+  cursor: pointer;
+
+  &:hover {
+    background: var(--color-cream-dark);
+  }
+}

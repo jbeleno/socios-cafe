@@ -1,0 +1,31 @@
+---
+import type { CoffeeEntry } from '../../lib/catalog';
+
+interface Props {
+  coffee: CoffeeEntry;
+}
+
+const { data } = Astro.props.coffee;
+const list = (items?: string[]) => items && new Intl.ListFormat('es').format(items);
+
+const facts = [
+  ['Tueste', data.roast],
+  ['Notas', list(data.notes)],
+  ['Cafeína', data.decaf && 'descafeinado'],
+  ['Proceso', data.process],
+  ['Variedad', data.variety],
+  ['Finca', data.farm],
+  ['Altura', data.altitude && `${data.altitude.toLocaleString('es-CO')} m`],
+  ['Origen', 'Huila, Colombia'],
+  ['Recolección', 'a mano'],
+].filter(([, value]) => !!value);
+---
+
+<dl class="border-t-2 border-ink">
+  {facts.map(([name, value]) => (
+    <div class="flex justify-between gap-6 border-b border-line py-2.5">
+      <dt class="text-ink-soft">{name}</dt>
+      <dd class="text-right font-semibold">{value}</dd>
+    </div>
+  ))}
+</dl>

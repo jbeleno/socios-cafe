@@ -1,165 +1,77 @@
 ---
-import Layout from '../layouts/Layout.astro'
+import Layout from '../layouts/Layout.astro';
+
+const steps = [
+  {
+    title: 'Todo empieza en la finca',
+    text: 'En las montañas de Huila, a más de 1.600 metros de altura, está la finca donde nace cada grano. Tierra fértil, clima perfecto y mucha paciencia. Las plantas crecen a su ritmo, sin prisa.',
+  },
+  {
+    title: 'Grano por grano, a mano',
+    text: 'Nada de máquinas. Cada cereza de café se selecciona a mano, solo las que están en su punto perfecto de maduración. Sí, toma más tiempo. Pero el resultado se nota en cada taza.',
+  },
+  {
+    title: 'Fuego lento, sabor profundo',
+    text: 'El tueste es donde la magia pasa. Cada variedad tiene su punto exacto. Controlado a mano, con olfato y experiencia. No hay algoritmo que reemplace eso.',
+  },
+  {
+    title: 'Empacado con cariño',
+    text: 'Bolsas con válvula de desgasificación para que el café respire. Empacado justo después del tueste para que te llegue en su mejor momento. Diseño hecho con amor, no por un comité.',
+  },
+  {
+    title: 'Directo a tu puerta',
+    text: 'Domicilio en Neiva, rápido y sin complicaciones. Del tostador a tu cocina, sin intermediarios, sin bodegas, sin semanas de espera. Café fresco, siempre.',
+  },
+];
 ---
 
-<Layout title="Nosotros" description="La historia detrás de Socios Café: una sola persona, un café honesto, desde Neiva, Huila.">
-  <section class="pt-28 pb-20">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-      <!-- Header -->
-      <div class="text-center mb-16">
-        <span class="inline-block bg-sage-light/30 text-sage-dark font-display font-bold text-sm uppercase tracking-wider px-4 py-2 rounded-full mb-4">
-          Nuestra Historia
-        </span>
-        <h1 class="font-display font-black text-3xl sm:text-4xl md:text-5xl text-brown-dark mb-4">
-          De la tierra a tu taza
-        </h1>
-        <p class="text-brown/60 text-lg max-w-xl mx-auto">
-          No hay un equipo de 50 personas detrás de esto. Hay una sola persona con ganas de hacer café de verdad.
-        </p>
-      </div>
-
-      <!-- Timeline -->
-      <div class="relative">
-        <!-- Line -->
-        <div class="absolute left-4 md:left-1/2 top-0 bottom-0 w-0.5 bg-sage-light/40 md:-translate-x-px"></div>
-
-        <!-- Step 1 -->
-        <div class="relative flex flex-col md:flex-row items-start mb-16">
-          <div class="md:w-1/2 md:pr-12 md:text-right mb-4 md:mb-0 pl-12 md:pl-0">
-            <div class="bg-white/60 backdrop-blur-sm rounded-3xl border border-sage-light/20 p-5 sm:p-8 shadow-soft">
-              <div class="inline-flex items-center gap-2 bg-sage-light/30 text-sage-dark font-display font-bold text-xs uppercase tracking-wider px-3 py-1 rounded-full mb-3">
-                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707"/></svg>
-                La Semilla
-              </div>
-              <h3 class="font-display font-bold text-xl text-brown-dark mb-2">Todo empieza en la finca</h3>
-              <p class="text-brown/60 leading-relaxed">
-                En las montañas de Huila, a más de 1.600 metros de altura, está la finca donde nace cada grano.
-                Tierra fértil, clima perfecto y mucha paciencia. Las plantas crecen a su ritmo, sin prisa.
-              </p>
-            </div>
-          </div>
-          <div class="absolute left-4 md:left-1/2 w-8 h-8 bg-sage rounded-full border-4 border-cream flex items-center justify-center -translate-x-1/2 md:-translate-x-1/2 mt-8 md:mt-10 z-10">
-            <span class="text-cream text-xs font-bold">1</span>
-          </div>
-          <div class="md:w-1/2 md:pl-12"></div>
-        </div>
-
-        <!-- Step 2 -->
-        <div class="relative flex flex-col md:flex-row items-start mb-16">
-          <div class="md:w-1/2 md:pr-12"></div>
-          <div class="absolute left-4 md:left-1/2 w-8 h-8 bg-sage rounded-full border-4 border-cream flex items-center justify-center -translate-x-1/2 md:-translate-x-1/2 mt-8 md:mt-10 z-10">
-            <span class="text-cream text-xs font-bold">2</span>
-          </div>
-          <div class="md:w-1/2 md:pl-12 pl-12">
-            <div class="bg-white/60 backdrop-blur-sm rounded-3xl border border-sage-light/20 p-5 sm:p-8 shadow-soft">
-              <div class="inline-flex items-center gap-2 bg-sage-light/30 text-sage-dark font-display font-bold text-xs uppercase tracking-wider px-3 py-1 rounded-full mb-3">
-                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M7 11.5V14m0-2.5v-6a1.5 1.5 0 113 0m-3 6a1.5 1.5 0 00-3 0v2a7.5 7.5 0 0015 0v-5a1.5 1.5 0 00-3 0m-6-3V11m0-5.5v-1a1.5 1.5 0 013 0v1m0 0V11m0-5.5a1.5 1.5 0 013 0v3m0 0V11"/></svg>
-                La Recolección
-              </div>
-              <h3 class="font-display font-bold text-xl text-brown-dark mb-2">Grano por grano, a mano</h3>
-              <p class="text-brown/60 leading-relaxed">
-                Nada de máquinas. Cada cereza de café se selecciona a mano, solo las que están en su punto perfecto de maduración.
-                Sí, toma más tiempo. Pero el resultado se nota en cada taza.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Step 3 -->
-        <div class="relative flex flex-col md:flex-row items-start mb-16">
-          <div class="md:w-1/2 md:pr-12 md:text-right mb-4 md:mb-0 pl-12 md:pl-0">
-            <div class="bg-white/60 backdrop-blur-sm rounded-3xl border border-sage-light/20 p-5 sm:p-8 shadow-soft">
-              <div class="inline-flex items-center gap-2 bg-sage-light/30 text-sage-dark font-display font-bold text-xs uppercase tracking-wider px-3 py-1 rounded-full mb-3">
-                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"/><path d="M9.879 16.121A3 3 0 1012.015 11L11 14H9c0 .768.293 1.536.879 2.121z"/></svg>
-                El Tueste
-              </div>
-              <h3 class="font-display font-bold text-xl text-brown-dark mb-2">Fuego lento, sabor profundo</h3>
-              <p class="text-brown/60 leading-relaxed">
-                El tueste es donde la magia pasa. Cada variedad tiene su punto exacto.
-                Controlado a mano, con olfato y experiencia. No hay algoritmo que reemplace eso.
-              </p>
-            </div>
-          </div>
-          <div class="absolute left-4 md:left-1/2 w-8 h-8 bg-sage rounded-full border-4 border-cream flex items-center justify-center -translate-x-1/2 md:-translate-x-1/2 mt-8 md:mt-10 z-10">
-            <span class="text-cream text-xs font-bold">3</span>
-          </div>
-          <div class="md:w-1/2 md:pl-12"></div>
-        </div>
-
-        <!-- Step 4 -->
-        <div class="relative flex flex-col md:flex-row items-start mb-16">
-          <div class="md:w-1/2 md:pr-12"></div>
-          <div class="absolute left-4 md:left-1/2 w-8 h-8 bg-sage rounded-full border-4 border-cream flex items-center justify-center -translate-x-1/2 md:-translate-x-1/2 mt-8 md:mt-10 z-10">
-            <span class="text-cream text-xs font-bold">4</span>
-          </div>
-          <div class="md:w-1/2 md:pl-12 pl-12">
-            <div class="bg-white/60 backdrop-blur-sm rounded-3xl border border-sage-light/20 p-5 sm:p-8 shadow-soft">
-              <div class="inline-flex items-center gap-2 bg-sage-light/30 text-sage-dark font-display font-bold text-xs uppercase tracking-wider px-3 py-1 rounded-full mb-3">
-                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
-                El Empaque
-              </div>
-              <h3 class="font-display font-bold text-xl text-brown-dark mb-2">Empacado con cariño</h3>
-              <p class="text-brown/60 leading-relaxed">
-                Bolsas con válvula de desgasificación para que el café respire. Empacado justo después del tueste
-                para que te llegue en su mejor momento. Diseño hecho con amor, no por un comité.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Step 5 -->
-        <div class="relative flex flex-col md:flex-row items-start">
-          <div class="md:w-1/2 md:pr-12 md:text-right mb-4 md:mb-0 pl-12 md:pl-0">
-            <div class="bg-white/60 backdrop-blur-sm rounded-3xl border border-sage-light/20 p-5 sm:p-8 shadow-soft">
-              <div class="inline-flex items-center gap-2 bg-sage-light/30 text-sage-dark font-display font-bold text-xs uppercase tracking-wider px-3 py-1 rounded-full mb-3">
-                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
-                La Entrega
-              </div>
-              <h3 class="font-display font-bold text-xl text-brown-dark mb-2">Directo a tu puerta</h3>
-              <p class="text-brown/60 leading-relaxed">
-                Domicilio en Neiva, rápido y sin complicaciones. Del tostador a tu cocina, sin intermediarios,
-                sin bodegas, sin semanas de espera. Café fresco, siempre.
-              </p>
-            </div>
-          </div>
-          <div class="absolute left-4 md:left-1/2 w-8 h-8 bg-sage rounded-full border-4 border-cream flex items-center justify-center -translate-x-1/2 md:-translate-x-1/2 mt-8 md:mt-10 z-10">
-            <span class="text-cream text-xs font-bold">5</span>
-          </div>
-          <div class="md:w-1/2 md:pl-12"></div>
-        </div>
-      </div>
-
-      <!-- Personal note -->
-      <div class="mt-20 bg-brown-dark rounded-[2rem] p-10 md:p-16 text-cream relative overflow-hidden">
-        <div class="absolute inset-0 opacity-5">
-          <svg width="100%" height="100%"><pattern id="grain2" x="0" y="0" width="80" height="80" patternUnits="userSpaceOnUse"><circle cx="20" cy="20" r="0.8" fill="white"/><circle cx="60" cy="60" r="0.5" fill="white"/></pattern><rect width="100%" height="100%" fill="url(#grain2)"/></svg>
-        </div>
-        <div class="relative">
-          <h2 class="font-display font-black text-2xl sm:text-3xl md:text-4xl leading-tight mb-6">
-            "No quiero ser una marca grande.<br/>
-            <span class="text-sage-light">Quiero ser una marca honesta."</span>
-          </h2>
-          <p class="text-cream/70 text-lg leading-relaxed max-w-2xl">
-            Socios Café nació porque me cansé de ver cómo el café se convertía en una competencia de etiquetas bonitas
-            y palabras que nadie entiende. Quise hacer algo diferente: un café que hable por sí solo, hecho por una
-            persona que le pone la cara a cada bolsa.
-          </p>
-          <p class="text-cream/70 text-lg leading-relaxed max-w-2xl mt-4">
-            Cada vez que tomas un café de Socios, estás apoyando directamente a una persona real en Neiva que
-            ama lo que hace. No a una corporación, no a un fondo de inversión.
-            <span class="text-sage-light font-semibold"> A un socio.</span>
-          </p>
-          <div class="mt-8 flex items-center gap-4">
-            <div class="w-14 h-14 bg-sage/30 rounded-full flex items-center justify-center text-2xl">
-              ☕
-            </div>
-            <div>
-              <p class="font-display font-bold text-cream">El Socio Fundador</p>
-              <p class="text-cream/50 text-sm">Neiva, Huila - Colombia</p>
-            </div>
-          </div>
-        </div>
-      </div>
+<Layout
+  title="Nosotros"
+  description="La historia detrás de Socios Café: una sola persona, un café honesto, desde Neiva, Huila."
+>
+  <div class="shell py-12 md:py-16">
+    <div class="mb-12 grid items-end gap-x-16 gap-y-6 md:mb-20 lg:grid-cols-[1.35fr_1fr]">
+      <h1 class="text-6xl md:text-8xl">De la tierra a tu taza</h1>
+      <p class="max-w-md text-lg">
+        No hay un equipo de 50 personas detrás de esto. Hay una sola persona con ganas de hacer café
+        de verdad.
+      </p>
     </div>
+    <ol class="border-t-2 border-ink">
+      {steps.map(({ title, text }, i) => (
+        <li class="grid gap-x-16 gap-y-3 border-b border-line py-8 md:py-10 lg:grid-cols-[1.35fr_1fr]">
+          <h2 class="flex items-baseline gap-5 text-4xl md:gap-8 md:text-5xl">
+            <span class="w-[1ch] flex-none text-5xl text-ember md:text-7xl">{i + 1}</span>
+            {title}
+          </h2>
+          <p class="max-w-md text-lg">{text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+
+  <section class="on-dark bg-leaf text-cream">
+    <figure class="shell grid gap-x-16 gap-y-10 py-20 md:py-28 lg:grid-cols-[1.35fr_1fr]">
+      <blockquote>
+        <h2 class="text-5xl md:text-7xl">
+          «No quiero ser una marca grande.{' '}
+          <span class="text-sage">Quiero ser una marca honesta.»</span>
+        </h2>
+      </blockquote>
+      <div class="grid content-end gap-5 text-lg">
+        <p>
+          Socios Café nació porque me cansé de ver cómo el café se convertía en una competencia de
+          etiquetas bonitas y palabras que nadie entiende. Quise hacer algo diferente: un café que
+          hable por sí solo, hecho por una persona que le pone la cara a cada bolsa.
+        </p>
+        <p>
+          Cada vez que tomas un café de Socios, estás apoyando directamente a una persona real en
+          Neiva que ama lo que hace. No a una corporación, no a un fondo de inversión. A un socio.
+        </p>
+        <figcaption>
+          <strong class="block">El Socio Fundador</strong> Neiva, Huila, Colombia
+        </figcaption>
+      </div>
+    </figure>
   </section>
 </Layout>

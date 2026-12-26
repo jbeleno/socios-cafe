@@ -1,0 +1,78 @@
+---
+import type { CoffeeEntry } from '../../lib/catalog';
+
+interface Props {
+  name: CoffeeEntry['data']['bag']['motif'];
+}
+
+const { name } = Astro.props;
+---
+
+{/* Dibujos de 100 × 100 que toman la tinta (currentColor) y el acento de su bolsa */}
+{name === 'cup' && (
+  <g>
+    <path d="M12 42h58v22a22 22 0 0 1-22 22H34a22 22 0 0 1-22-22z" fill="currentColor" />
+    <path d="M69 49h7a11 11 0 0 1 0 22h-8" fill="none" stroke="currentColor" stroke-width="8" />
+    <path
+      d="M27 32c-7-8 7-12 0-22M42 32c-7-8 7-12 0-22M57 32c-7-8 7-12 0-22"
+      fill="none"
+      stroke="var(--accent)"
+      stroke-width="6"
+      stroke-linecap="round"
+    />
+  </g>
+)}
+{name === 'leaf' && (
+  <g>
+    <path d="M16 72C14 34 38 8 86 6 90 50 60 80 16 72z" fill="currentColor" />
+    <path
+      d="M14 78C28 54 46 36 70 21M35 52l-3-18M48 40l-1-15M38 50l20 3M51 38l18 1"
+      fill="none"
+      stroke="var(--accent)"
+      stroke-width="4.5"
+      stroke-linecap="round"
+    />
+  </g>
+)}
+{name === 'flame' && (
+  <g>
+    <path
+      d="M52 4c4 18 32 28 32 56a34 34 0 0 1-68 2c0-14 8-20 12-32 6 4 8 8 9 14C46 34 50 20 52 4z"
+      fill="var(--accent)"
+    />
+    <path
+      d="M52 48c2 10 16 14 16 28a18 18 0 0 1-36 0c0-8 5-11 7-17 4 2 5 4 6 7 5-5 7-11 7-18z"
+      fill="currentColor"
+    />
+  </g>
+)}
+{name === 'star' && (
+  <g>
+    <path
+      d="M50 5l13 28 31 4-23 21 6 31-27-15-27 15 6-31L6 37l31-4z"
+      fill="currentColor"
+      stroke="currentColor"
+      stroke-width="5"
+      stroke-linejoin="round"
+      transform="rotate(8 50 50)"
+    />
+    <circle cx="50" cy="50" r="11" fill="var(--accent)" />
+  </g>
+)}
+{name === 'moon' && (
+  <g>
+    <path d="M64 10a42 42 0 1 0 26 62A36 36 0 0 1 64 10z" fill="var(--accent)" />
+    <path d="M78 26l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="currentColor" />
+    <circle cx="68" cy="58" r="3.5" fill="currentColor" />
+  </g>
+)}
+{name === 'partners' && (
+  <g stroke-linecap="round">
+    <circle cx="29" cy="54" r="25" fill="var(--accent)" />
+    <circle cx="71" cy="54" r="25" fill="currentColor" />
+    <path d="M4 46a25 25 0 0 1 50 0z" fill="currentColor" />
+    <path d="M46 46a25 25 0 0 1 50 0z" fill="var(--accent)" />
+    <path d="M20 62q9 9 18 0M62 62q9 9 18 0" fill="none" stroke="var(--paper)" stroke-width="4.5" />
+    <path d="M21 53v1M37 53v1M63 53v1M79 53v1" stroke="var(--paper)" stroke-width="5.5" />
+  </g>
+)}

@@ -1,0 +1,29 @@
+/* La hoja arrancada del talonario de pedidos */
+.slip {
+  --hole: 7px;
+  padding: 1.75rem 1.5rem 1.5rem;
+  background: var(--color-paper);
+  mask: radial-gradient(circle var(--hole) at 50% 0, transparent 96%, #000) 50% 0 / 22px 100%;
+}
+
+.slip-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.625rem;
+  border-bottom: 1px solid var(--color-line);
+
+  & > :last-child {
+    flex: none;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.slip-total {
+  border-bottom: 0;
+  font-family: var(--font-display);
+  font-size: 1.625rem;
+  font-weight: 900;
+  font-style: italic;
+}
