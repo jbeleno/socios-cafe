@@ -1,0 +1,7 @@
+order: 2
+name: El Suave
+description: Tueste medio con notas frutales. Para los que les gusta un café más delicado.
+prices: { 250: 20000, 500: 36000 }
+roast: medio
+notes: [frutales]
+bag: { lines: [El, Suave], motif: leaf, paper: '#A8BBA0', ink: '#263A2B', accent: '#FDF6EC' }

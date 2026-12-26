@@ -1,0 +1,6 @@
+order: 3
+name: El Intenso
+description: Tueste oscuro, cuerpo completo. Para los que necesitan ese golpe de energía.
+prices: { 250: 20000, 500: 36000 }
+roast: oscuro
+bag: { lines: [El, Intenso], motif: flame, paper: '#2E1D13', ink: '#F6E9D3', accent: '#E0562F' }

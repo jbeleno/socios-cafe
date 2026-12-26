@@ -1,0 +1,13 @@
+order: 6
+name: El Blend del Socio
+description: Mezcla de nuestros mejores granos. Equilibrado y versátil para cualquier método.
+badge: Nuevo
+prices: { 250: 19000, 500: 34000 }
+bag:
+  {
+    lines: [El Blend, del Socio],
+    motif: partners,
+    paper: '#E6D3B1',
+    ink: '#4A3323',
+    accent: '#5E7F5E',
+  }

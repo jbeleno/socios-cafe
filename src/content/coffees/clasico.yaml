@@ -1,0 +1,7 @@
+order: 1
+name: El Clásico
+description: Notas de chocolate oscuro y panela. El café de toda la vida, pero mejor.
+badge: Más vendido
+prices: { 250: 18000, 500: 32000 }
+notes: [chocolate oscuro, panela]
+bag: { lines: [El, Clásico], motif: cup, paper: '#7A4A2B', ink: '#FDF6EC', accent: '#E9B872' }

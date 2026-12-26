@@ -1,0 +1,8 @@
+order: 4
+name: Edición Especial
+description: Micro-lote seleccionado a mano. Disponibilidad limitada, sabor único.
+badge: Limitado
+limited: true
+prices: { 250: 25000, 500: 45000 }
+bag:
+  { lines: [Edición, Especial], motif: star, paper: '#E2A833', ink: '#2E2117', accent: '#FDF6EC' }

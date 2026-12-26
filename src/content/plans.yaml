@@ -1,0 +1,20 @@
+- id: recurrente
+  name: Socio Recurrente
+  tagline: Para el que le gusta su café sin estrés
+  benefits:
+    - Precio congelado mientras seas socio
+    - Envío prioritario en Neiva
+    - Puedes pausar cuando quieras
+
+- id: adicto
+  name: Socio Adicto
+  tagline: Para el que no puede vivir sin su tinto
+  popular: true
+  discount: 10
+  limitedEditions: true
+  benefits:
+    - Precio congelado mientras seas socio
+    - Envío prioritario en Neiva
+    - Regalo sorpresa en el mes 3
+    - 10% de descuento siempre
+    - Acceso a ediciones limitadas

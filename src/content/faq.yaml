@@ -1,0 +1,21 @@
+- id: pausar
+  question: ¿Puedo pausar mi suscripción?
+  answer: Sí, claro. Puedes pausar cuando quieras y reactivar sin perder tu precio congelado.
+
+- id: envio
+  question: ¿El envío solo es en Neiva?
+  answer: >-
+    Por ahora sí. Estamos enfocados en dar el mejor servicio local posible. Si eres de otra
+    ciudad, escríbenos y miramos qué podemos hacer.
+
+- id: regalo
+  question: ¿Cuándo llega el regalo sorpresa?
+  answer: >-
+    Si eres Socio Adicto, recibes un regalo sorpresa al cumplir 3 meses. No te decimos qué es
+    porque pierde la gracia.
+
+- id: cambiar
+  question: ¿Puedo cambiar mi tipo de café?
+  answer: >-
+    Cada envío puedes elegir un café diferente. Escríbenos antes de la fecha de despacho y lo
+    cambiamos sin problema.

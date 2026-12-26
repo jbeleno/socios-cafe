@@ -1,0 +1,6 @@
+order: 5
+name: El Tranquilo
+description: Descafeinado natural. Todo el sabor sin el desvelo. Ideal para las noches.
+prices: { 250: 22000, 500: 40000 }
+decaf: true
+bag: { lines: [El, Tranquilo], motif: moon, paper: '#33415F', ink: '#F3ECDC', accent: '#E8CB7A' }
