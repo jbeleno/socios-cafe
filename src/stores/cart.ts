@@ -1,4 +1,5 @@
 // Simple cart store using nanostores for Astro
+import { persistentAtom } from '@nanostores/persistent';
 import { atom, computed } from 'nanostores';
 
 export interface CartItem {
@@ -11,7 +12,20 @@ export interface CartItem {
   image: string;
 }
 
-export const cartItems = atom<CartItem[]>([]);
+function decodeItems(saved: string): CartItem[] {
+  try {
+    const items = JSON.parse(saved);
+    return Array.isArray(items) ? items : [];
+  } catch {
+    return [];
+  }
+}
+
+// Every page is a full load, so the cart lives in localStorage
+export const cartItems = persistentAtom<CartItem[]>('socios-cart', [], {
+  encode: JSON.stringify,
+  decode: decodeItems,
+});
 export const cartOpen = atom(false);
 
 export const cartTotal = computed(cartItems, (items) =>

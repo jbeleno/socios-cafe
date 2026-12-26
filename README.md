@@ -100,7 +100,7 @@ Push a `main` → deploy automático en Vercel.
 ## 📝 Notas
 
 - Proyecto personal, no comercial.
-- No hay backend ni pagos: los botones de pedido y de suscripción son de muestra, y el carrito se vacía al cambiar de página.
+- No hay backend ni pagos: los botones de pedido y de suscripción son de muestra. El carrito se guarda en el navegador (`localStorage`).
 - Pendiente: integración con [Claude Design](https://claude.ai/) para variantes generativas de UI.
 
 ## 📄 Licencia
