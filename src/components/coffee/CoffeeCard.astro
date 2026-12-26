@@ -11,7 +11,7 @@ const { coffee } = Astro.props;
 const { name, description, badge } = coffee.data;
 ---
 
-<li class="grid grid-cols-[8.5rem_1fr] gap-x-5 sm:row-span-3 sm:grid-cols-1 sm:grid-rows-subgrid sm:gap-y-0">
+<li class="grid grid-cols-[min(38%,8.5rem)_minmax(0,1fr)] gap-x-5 sm:row-span-3 sm:grid-cols-1 sm:grid-rows-subgrid sm:gap-y-0">
   <a
     href={`/tienda/${coffee.id}`}
     tabindex="-1"

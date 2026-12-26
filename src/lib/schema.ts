@@ -11,11 +11,11 @@ export const toJsonLd = (schema: object): string =>
   JSON.stringify(schema).replaceAll('<', '\\u003c');
 
 const business = () => ({
-  '@type': 'Store',
+  '@type': 'Organization',
   '@id': new URL('/#negocio', site).href,
   name: 'Socios Café',
   url: site.href,
-  image: new URL('/og.png', site).href,
+  logo: new URL('/favicon.svg', site).href,
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Neiva',
@@ -49,7 +49,6 @@ export function coffeeSchema(coffee: CoffeeEntry) {
       name: `${name}, ${grams} g`,
       description,
       size: `${grams} g`,
-      image: new URL('/og.png', site).href,
       offers: { '@type': 'Offer', url, price, priceCurrency: 'COP', availability },
     })),
   };

@@ -58,8 +58,8 @@ export default function SubscriptionBuilder({ plans, catalog, rates, channel }: 
   }
 
   return (
-    <div class="grid items-start gap-x-16 gap-y-10 lg:grid-cols-[1fr_24rem]">
-      <div class="grid gap-12">
+    <div class="grid grid-cols-1 items-start gap-x-16 gap-y-10 lg:grid-cols-[1fr_24rem]">
+      <div class="grid grid-cols-1 gap-12">
         <Plans plans={plans} value={plan.id} onChange={setPlanId} />
         <div class="grid gap-7">
           <h2 class="text-3xl">Configura tu suscripción</h2>
@@ -73,7 +73,10 @@ export default function SubscriptionBuilder({ plans, catalog, rates, channel }: 
               label: (
                 <>
                   {c.name}
-                  {c.limited && <small class="block">Solo con Adicto</small>}
+                  {c.soldOut && <small class="block">Agotado</small>}
+                  {!c.soldOut && !canOrder(c, plan) && (
+                    <small class="block">Solo con Socio Adicto</small>
+                  )}
                 </>
               ),
               disabled: !canOrder(c, plan),

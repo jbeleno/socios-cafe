@@ -11,7 +11,7 @@ export default function Plans({ plans, value, onChange }: Props) {
   return (
     <fieldset>
       <legend class="mb-4 font-display text-3xl font-black italic">Elige tu plan</legend>
-      <div class="grid gap-5 sm:grid-cols-2">
+      <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
         {plans.map((plan) => (
           <div key={plan.id} class="plan">
             <input

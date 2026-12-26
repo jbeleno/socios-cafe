@@ -50,8 +50,8 @@ export default function OrderPage({ catalog, rates, channel }: Props) {
   if (isEmpty) return <EmptyCart takeFocus={emptied} />;
 
   return (
-    <div class="grid items-start gap-x-16 gap-y-10 lg:grid-cols-[1fr_24rem]">
-      <div class="grid gap-12">
+    <div class="grid grid-cols-1 items-start gap-x-16 gap-y-10 lg:grid-cols-[1fr_24rem]">
+      <div class="grid grid-cols-1 gap-12">
         <CartLines cart={cart} />
         <section>
           <h2 class="mb-6 text-3xl">¿A dónde lo llevamos?</h2>

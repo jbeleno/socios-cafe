@@ -52,7 +52,7 @@ export default function CartDrawer({ catalog }: { catalog: Catalog }) {
                 Subtotal <span class="tabular-nums">{pesos(cart.subtotal)}</span>
               </p>
               <p class="mb-4 text-ink-soft">El domicilio se suma en el siguiente paso.</p>
-              <a href="/carrito" class="button w-full">
+              <a href="/carrito" class="button w-full" onClick={close}>
                 ¡Lo quiero ya!
               </a>
             </div>

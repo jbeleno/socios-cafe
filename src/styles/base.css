@@ -22,6 +22,10 @@
     flex: 1;
   }
 
+  fieldset {
+    min-inline-size: 0;
+  }
+
   h1,
   h2,
   h3 {
@@ -31,6 +35,7 @@
     line-height: 1;
     letter-spacing: -0.01em;
     text-wrap: balance;
+    overflow-wrap: anywhere;
   }
 
   p,

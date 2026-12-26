@@ -12,7 +12,7 @@ const coffees = await getCoffees();
   description="Seis cafés de Huila tostados con cuidado y empacados a mano, en bolsas de 250 y 500 gramos, en grano o molidos."
 >
   <div class="shell py-12 md:py-16">
-    <div class="mb-12 grid items-end gap-8 md:mb-16 lg:grid-cols-[1fr_36rem]">
+    <div class="mb-12 grid grid-cols-1 items-end gap-8 md:mb-16 lg:grid-cols-[1fr_36rem]">
       <div>
         <h1 class="mb-4 text-5xl md:text-7xl">Nuestros cafés</h1>
         <p class="max-w-lg text-lg">
@@ -22,7 +22,7 @@ const coffees = await getCoffees();
       <Preferences client:load />
     </div>
 
-    <ul class="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+    <ul class="grid grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
       {coffees.map((coffee) => (
         <CoffeeCard {coffee} />
       ))}

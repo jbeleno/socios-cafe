@@ -6,7 +6,7 @@ import Choices from '../Choices';
 /** Peso y molienda para todos los cafés de la tienda a la vez. Se recuerdan. */
 export default function Preferences() {
   return (
-    <div class="grid gap-4 sm:grid-cols-2">
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
       <Choices
         legend="Lo compro en bolsa de"
         showLegend
