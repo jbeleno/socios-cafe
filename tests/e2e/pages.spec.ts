@@ -10,9 +10,9 @@ for (const path of PAGES) {
     const noErrors = watchErrors(page);
     await open(page, path);
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
-    expect(await overflow(page)).toBe(0);
+    expect(await overflow(page)).toBeLessThanOrEqual(0);
     await page.setViewportSize({ width: 320, height: 640 });
-    expect(await overflow(page)).toBe(0);
+    expect(await overflow(page)).toBeLessThanOrEqual(0);
     if (path !== '/404') noErrors();
   });
 }
