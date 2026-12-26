@@ -6,6 +6,8 @@ import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
+  // El modo por defecto se come los espacios entre texto y enlaces partidos en varias líneas.
+  compressHTML: true,
   integrations: [react()],
 
   vite: {
