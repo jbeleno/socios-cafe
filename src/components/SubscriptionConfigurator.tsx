@@ -35,16 +35,17 @@ const FREQUENCIES = [
   { value: 'mensual', label: 'Cada mes' },
 ];
 
-const BASE_PRICE_PER_250 = 18000;
+// Precios de El Clásico en la tienda
+const BAG_250 = 18000;
+const BAG_500 = 32000;
 
 export default function SubscriptionConfigurator() {
   const [selectedPlan, setSelectedPlan] = useState('adicto');
   const [grams, setGrams] = useState(500);
   const [frequency, setFrequency] = useState('mensual');
 
-  const multiplier = grams / 250;
   const discount = selectedPlan === 'adicto' ? 0.9 : 1;
-  const price = Math.round(BASE_PRICE_PER_250 * multiplier * discount);
+  const price = Math.round((Math.floor(grams / 500) * BAG_500 + ((grams % 500) / 250) * BAG_250) * discount);
 
   return (
     <div className="space-y-12">
@@ -89,7 +90,7 @@ export default function SubscriptionConfigurator() {
         {/* Grams */}
         <div className="mb-8">
           <label className="block font-display font-semibold text-brown mb-3">
-            ¿Cuántos gramos al mes?
+            ¿Cuántos gramos en cada entrega?
           </label>
           <div className="flex gap-3 flex-wrap">
             {GRAMS.map((g) => (
