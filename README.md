@@ -2,11 +2,13 @@
 
 [![CI](https://github.com/jbeleno/socios-cafe/actions/workflows/ci.yml/badge.svg)](https://github.com/jbeleno/socios-cafe/actions/workflows/ci.yml)
 [![Astro](https://img.shields.io/badge/Astro-7-FF5D01?style=flat-square&logo=astro&logoColor=white)](https://astro.build/)
-[![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
+[![Preact](https://img.shields.io/badge/Preact-11-673AB8?style=flat-square&logo=preact&logoColor=white)](https://preactjs.com/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-38B2AC?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 [![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white)](https://vercel.com/)
 
-Frontend showcase para una pequeña cafetería: landing simple, presentación de productos y experiencia visual cuidada.
+Tienda de una marca de café de Neiva: catálogo con ficha por café, pedido, Club de suscripción y la historia detrás.
+
+![Las seis bolsas de Socios Café en un estante](public/og.png)
 
 🌐 **Live:** [socios-cafe.vercel.app](https://socios-cafe.vercel.app)
 
@@ -24,32 +26,49 @@ Es un proyecto pequeño, con foco en presentación visual y aprendizaje de herra
 
 ## 🛠️ Tech Stack
 
-| Categoría | Tecnología |
-|-----------|------------|
-| Framework | Astro 7 (con integración React) |
-| UI | React 19 |
-| Estilos | Tailwind CSS 4 (vía `@tailwindcss/vite`) |
-| Estado | Nanostores |
-| Lenguaje | TypeScript |
-| Hosting | Vercel |
-| Diseño | Google Stitch |
-| Asistente de código | Claude Code |
+| Categoría           | Tecnología                                                |
+| ------------------- | --------------------------------------------------------- |
+| Framework           | Astro 7, con colecciones de contenido tipadas             |
+| UI interactiva      | Preact 11                                                 |
+| Estilos             | Tailwind CSS 4 (vía `@tailwindcss/vite`) y tokens propios |
+| Estado              | Nanostores, guardado en el navegador                      |
+| Lenguaje            | TypeScript estricto                                       |
+| Tests               | Vitest, Playwright y axe                                  |
+| Hosting             | Vercel                                                    |
+| Diseño              | Google Stitch                                             |
+| Asistente de código | Claude Code                                               |
+
+## 🔧 Dónde se cambia cada cosa
+
+| Quiero cambiar                                    | Fichero                                            |
+| ------------------------------------------------- | -------------------------------------------------- |
+| WhatsApp, Instagram, correo, barrios y domicilio  | [`src/config/business.ts`](src/config/business.ts) |
+| Un café: precio, textos, agotado, proceso, finca… | `src/content/coffees/<café>.yaml`                  |
+| Los planes del Club y su descuento                | `src/content/plans.yaml`                           |
+| Las preguntas frecuentes                          | `src/content/faq.yaml`                             |
+| Colores, tipografía y radios                      | `src/styles/tokens.css`                            |
+
+Mientras WhatsApp y el correo estén vacíos, la web escribe el pedido y ofrece copiarlo o compartirlo. Al poner el número, los mismos botones abren WhatsApp con el mensaje listo.
+
+Un café nuevo es un fichero más en `src/content/coffees/`: aparece solo en la portada, la tienda, el Club y el sitemap, con su propia página. El esquema de `src/content.config.ts` avisa si falta un dato o está mal escrito, y la ficha solo enseña lo que se sabe.
 
 ## 🏗️ Estructura
 
 ```
-/
-├── public/                # Assets estáticos
-├── src/
-│   ├── components/        # Componentes Astro / React
-│   ├── layouts/           # Plantilla común de las páginas
-│   ├── pages/             # Rutas: inicio, tienda, club, nosotros y carrito
-│   ├── stores/            # Carrito (Nanostores)
-│   └── styles/            # global.css, con el tema de Tailwind
-├── tests/                 # Tests del carrito (Vitest)
-├── astro.config.mjs       # Configuración de Astro y del plugin de Tailwind
-└── package.json
+src/
+├── config/       # Datos del negocio
+├── content/      # Cafés, planes y preguntas (YAML)
+├── domain/       # Precios, carrito, Club y mensaje del pedido: funciones puras
+├── stores/       # Lo que se guarda en el navegador
+├── lib/          # Lectura del catálogo, datos estructurados y enlaces
+├── components/   # Por tema: site, coffee, cart, order y club
+├── layouts/      # Plantilla común de las páginas
+├── pages/        # Rutas
+└── styles/       # Tokens y una hoja por pieza
+tests/            # Vitest (dominio y stores) y e2e (Playwright)
 ```
+
+Cómo encajan las piezas y el modelo de datos: [docs/arquitectura.md](docs/arquitectura.md).
 
 ## 🚀 Instalación
 
@@ -74,7 +93,7 @@ Requisitos: **Node.js 24** (mínimo 22.23.4) y npm.
    npm run dev
    ```
 
-4. Abre <http://localhost:4321>, entra en la tienda y agrega un café: se abre el carrito lateral.
+4. Abre <http://localhost:4321>, entra en la tienda y agrega un café: se abre tu pedido.
 
 No hace falta ningún archivo `.env`.
 
@@ -83,13 +102,15 @@ No hace falta ningún archivo `.env`.
 - **`npm ci` avisa `EBADENGINE` o Astro no arranca:** la versión de Node es antigua. Con nvm: `nvm install && nvm use` (lee `.nvmrc`).
 - **El puerto 4321 está ocupado:** Astro usa otro y lo imprime en la terminal.
 
-| Comando | Acción |
-| :------ | :----- |
-| `npm run dev` | Servidor local |
-| `npm run check` | Revisión de tipos con `astro check` |
-| `npm test` | Tests del carrito |
-| `npm run build` | Build de producción a `./dist/` |
-| `npm run preview` | Preview del build antes de desplegar |
+| Comando            | Acción                                                         |
+| :----------------- | :------------------------------------------------------------- |
+| `npm run dev`      | Servidor local                                                 |
+| `npm run check`    | Revisión de tipos con `astro check`                            |
+| `npm run lint`     | ESLint y formato; `npm run format` lo arregla                  |
+| `npm test`         | Tests del dominio y de los stores, con cobertura mínima        |
+| `npm run test:e2e` | Build y recorrido en un navegador real; en local usa tu Chrome |
+| `npm run build`    | Build de producción a `./dist/`                                |
+| `npm run preview`  | Preview del build antes de desplegar                           |
 
 ## 🚢 Despliegue
 
@@ -100,7 +121,7 @@ Push a `main` → deploy automático en Vercel.
 ## 📝 Notas
 
 - Proyecto personal, no comercial.
-- No hay backend ni pagos: los botones de pedido y de suscripción son de muestra. El carrito se guarda en el navegador (`localStorage`).
+- No hay backend ni pagos: el pedido y la suscripción son un mensaje que envía la persona. El carrito y las preferencias se guardan en su navegador (`localStorage`); el nombre y la dirección no se guardan.
 - Pendiente: integración con [Claude Design](https://claude.ai/) para variantes generativas de UI.
 
 ## 📄 Licencia
