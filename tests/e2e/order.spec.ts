@@ -21,8 +21,13 @@ test('de la tienda al pedido escrito, con su domicilio', async ({ page }) => {
   await expect(message).toContainText('Domicilio (Altico): $3.500');
   await expect(message).toContainText('Total: $39.500');
 
+  await page.getByRole('button', { name: 'Cambiar algo' }).click();
+  await expect(page.getByLabel('Tu nombre')).toBeFocused();
+  await expect(page.getByLabel('Tu nombre')).toHaveValue('Ana Prueba');
+  await page.getByRole('button', { name: '¡Lo quiero ya!' }).click();
+
   await page.getByRole('button', { name: 'Ya lo envié, vaciar mi pedido' }).click();
-  await expect(page.getByText('Aún no has elegido ningún café.')).toBeVisible();
+  await expect(page.getByText('Aún no has elegido ningún café.')).toBeFocused();
   noErrors();
 });
 

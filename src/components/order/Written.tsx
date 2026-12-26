@@ -14,7 +14,7 @@ interface Props {
   /** Enlace que abre el canal con el mensaje, si lo hay. */
   url: string | null;
   onEdit: () => void;
-  done: { label: string; onClick: () => void };
+  done?: { label: string; onClick: () => void };
 }
 
 /** El mensaje ya escrito, con todas las formas de hacerlo llegar. */
@@ -67,9 +67,11 @@ export default function Written({ message, channel, url, onEdit, done }: Props) 
         <button type="button" class="text-link min-h-11 font-semibold" onClick={onEdit}>
           Cambiar algo
         </button>
-        <button type="button" class="text-link min-h-11 font-semibold" onClick={done.onClick}>
-          {done.label}
-        </button>
+        {done && (
+          <button type="button" class="text-link min-h-11 font-semibold" onClick={done.onClick}>
+            {done.label}
+          </button>
+        )}
       </p>
     </div>
   );

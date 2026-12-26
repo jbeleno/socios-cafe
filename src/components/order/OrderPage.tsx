@@ -59,6 +59,7 @@ export default function OrderPage({ catalog, rates, channel }: Props) {
             id="order"
             rates={rates}
             customer={customer}
+            takeFocus={writing.corrected}
             onChange={writing.setCustomer}
             onSubmit={() => writing.write(orderMessage(cart, customer, fee ?? 0))}
           />

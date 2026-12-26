@@ -36,6 +36,7 @@ export default function SubscriptionBuilder({ plans, catalog, rates, channel }: 
   const writing = useWriting(channel, 'Suscripción al Club');
 
   const plan = plans.find((p) => p.id === planId) ?? plans[0];
+  const limitedPlan = plans.find((p) => p.limitedEditions)?.name;
   const available = catalog.filter((coffee) => canOrder(coffee, plan));
   const coffee = available.find((c) => c.id === coffeeId) ?? available[0];
   const frequency = FREQUENCIES.find((f) => f.id === frequencyId) ?? FREQUENCIES[0];
@@ -52,7 +53,6 @@ export default function SubscriptionBuilder({ plans, catalog, rates, channel }: 
         channel={channel}
         url={writing.url}
         onEdit={writing.edit}
-        done={{ label: 'Volver al Club', onClick: writing.edit }}
       />
     );
   }
@@ -75,7 +75,7 @@ export default function SubscriptionBuilder({ plans, catalog, rates, channel }: 
                   {c.name}
                   {c.soldOut && <small class="block">Agotado</small>}
                   {!c.soldOut && !canOrder(c, plan) && (
-                    <small class="block">Solo con Socio Adicto</small>
+                    <small class="block">Solo con {limitedPlan}</small>
                   )}
                 </>
               ),
@@ -115,6 +115,7 @@ export default function SubscriptionBuilder({ plans, catalog, rates, channel }: 
             id="club"
             rates={rates}
             customer={writing.customer}
+            takeFocus={writing.corrected}
             onChange={writing.setCustomer}
             onSubmit={() => writing.write(subscriptionMessage(subscription, writing.customer))}
           />

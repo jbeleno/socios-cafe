@@ -1,5 +1,5 @@
 import type { ComponentChildren } from 'preact';
-import { useRef, useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import {
   type Customer,
   customerErrors,
@@ -12,15 +12,23 @@ interface Props {
   rates: DeliveryRates;
   customer: Customer;
   onChange: (customer: Customer) => void;
+  /** Vuelve de ver el mensaje: el botón que tenía el foco ya no está. */
+  takeFocus: boolean;
   /** Solo se llama con todos los datos. */
   onSubmit: () => void;
 }
 
 /** A quién y a dónde se lleva. Nada sale del navegador hasta que la persona envía el mensaje. */
-export default function OrderForm({ id, rates, customer, onChange, onSubmit }: Props) {
+export default function OrderForm({ id, rates, customer, takeFocus, onChange, onSubmit }: Props) {
   const form = useRef<HTMLFormElement>(null);
   const [checked, setChecked] = useState(false);
+  useEffect(() => {
+    if (takeFocus) focusField('name');
+  }, [takeFocus]);
   const errors = checked ? customerErrors(customer) : null;
+
+  const focusField = (name?: string) =>
+    form.current?.querySelector<HTMLElement>(`[name="${name}"]`)?.focus();
 
   function submit(event: SubmitEvent) {
     event.preventDefault();
@@ -30,8 +38,7 @@ export default function OrderForm({ id, rates, customer, onChange, onSubmit }: P
       return;
     }
     setChecked(true);
-    const first = Object.keys(missing)[0];
-    form.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
+    focusField(Object.keys(missing)[0]);
   }
 
   const field = (name: keyof Customer) => ({

@@ -7,6 +7,7 @@ const NOBODY = { name: '', neighborhood: '', address: '', note: '' };
 export function useWriting(channel: Channel, subject: string) {
   const [customer, setCustomer] = useState(NOBODY);
   const [message, setMessage] = useState<string | null>(null);
+  const [corrected, setCorrected] = useState(false);
 
   function write(text: string) {
     const url = messageUrl(channel, subject, text);
@@ -21,6 +22,11 @@ export function useWriting(channel: Channel, subject: string) {
     message,
     url: message && messageUrl(channel, subject, message),
     write,
-    edit: () => setMessage(null),
+    /** Vuelve al formulario; `corrected` le dice que recupere el foco. */
+    edit: () => {
+      setMessage(null);
+      setCorrected(true);
+    },
+    corrected,
   };
 }
