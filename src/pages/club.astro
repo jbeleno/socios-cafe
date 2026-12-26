@@ -1,14 +1,12 @@
 ---
-import { getCollection } from 'astro:content';
 import SubscriptionBuilder from '../components/club/SubscriptionBuilder';
 import { contact, delivery } from '../config/business';
 import { orderChannel } from '../domain/channel';
 import Layout from '../layouts/Layout.astro';
-import { getCatalog, getPlans } from '../lib/catalog';
+import { getCatalog, getFaq, getPlans } from '../lib/catalog';
 import { faqSchema } from '../lib/schema';
 
-const [catalog, plans, faq] = await Promise.all([getCatalog(), getPlans(), getCollection('faq')]);
-const questions = faq.map((entry) => entry.data);
+const [catalog, plans, questions] = await Promise.all([getCatalog(), getPlans(), getFaq()]);
 ---
 
 <Layout

@@ -13,11 +13,13 @@ flowchart TD
   components --> stores
   components --> domain
   components --> lib
+  components --> config
   lib --> content[("content (YAML)")]
   lib --> config
   lib --> domain
   stores --> domain
   pages --> config
+  pages --> domain
 ```
 
 | Módulo       | Sabe de                                                                  |

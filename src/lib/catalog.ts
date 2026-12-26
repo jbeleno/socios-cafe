@@ -21,6 +21,8 @@ export const toCoffee = ({ id, data }: CoffeeEntry): Coffee => ({
 
 export const getCatalog = async (): Promise<Coffee[]> => (await getCoffees()).map(toCoffee);
 
+export const getFaq = async () => (await getCollection('faq')).map(({ data }) => data);
+
 export async function getPlans(): Promise<[Plan, ...Plan[]]> {
   const [first, ...rest] = await getCollection('plans');
   if (!first) throw new Error('src/content/plans.yaml no tiene ningún plan');
