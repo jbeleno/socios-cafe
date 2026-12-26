@@ -26,3 +26,5 @@ pnpm-debug.log*
 !.env.example
 coverage/
 .vercel
+playwright-report/
+test-results/
